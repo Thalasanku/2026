@@ -1,0 +1,23 @@
+#This is to check workflow will run in manual way and printing the envionment
+
+name: Manual Trigger
+
+on:
+    workflow_dispatch:
+      inputs:  
+        environment:
+          description: 'Environment Name'
+          required: true
+          type: choice
+          default: 'staging'
+          options:
+            - statging
+            - production
+
+jobs:
+   print-env:
+     runs-on: ubuntu-latest
+        
+     steps:
+        - name: Printing selected env name
+          run: echo "selected env name is ${{ inputs.environment }}
