@@ -2,7 +2,7 @@
 name: Matrix-Strategy
 
 on:
-    workflow_dispatch:
+  workflow_dispatch:
 
 jobs:
     python_version:
@@ -10,12 +10,14 @@ jobs:
         strategy:
           matrix:
            python_version: ['3.10', '3.11', '3.12']
-    steps:
-     - name: checkout repo
-       uses: actions/checkout@v4
-     - name: Set up python ${{ matrix.python_version }}
-       uses: actions/setup-python@v7
-       with:
-       python_version: ${{ matrix.python_version }}
-     - name: printing python versions
-       run: python --version
+        steps:
+        - name: checkout repo
+          uses: actions/checkout@v4
+       
+        - name: Set up python ${{ matrix.python_version }}
+          uses: actions/setup-python@v5
+          with:
+           python-version: ${{ matrix.python_version }}
+
+        - name: printing python versions
+          run: python --version
