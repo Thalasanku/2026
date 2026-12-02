@@ -1,0 +1,21 @@
+# To use the matrix strategy run of python versions parallely
+name: Matrix-Strategy
+
+on:
+    workflow_dispatch:
+
+jobs:
+    python_version:
+        runs-on: ubuntu-latest
+        strategy:
+          matrix:
+           python_version: ['3.10', '3.11', '3.12']
+    steps:
+     - name: checkout repo
+       uses: actions/checkout@v4
+     - name: Set up python ${{ matrix.python_version }}
+       uses: actions/setup-python@v7
+       with:
+       python_version: ${{ matrix.python_version }}
+     - name: printing python versions
+       run: python --version
