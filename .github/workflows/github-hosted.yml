@@ -16,16 +16,16 @@ jobs:
                  echo "The current user running the job is $(whoami)"
 
             - name: Printing docker version
-              run: echo "The pre installed docker version is" docker --version
+              run: echo "The pre installed docker version is $(docker --version)" 
 
             - name: Printing python version
-              run: echo "The pre installed docker version is" python3 --version
+              run: echo "The pre installed docker version is $(python3 --version)" 
 
             - name: Printing node version
-              run: echo "The pre installed docker version is" node --version
+              run: echo "The pre installed docker version is $(node --version)" 
 
             - name: Printing Git version
-              run: echo "The pre installed docker version is" git --version
+              run: echo "The pre installed docker version is $(git --version)" 
     WINDOWS-OS:
         
         runs-on: windows-latest
