@@ -1,0 +1,22 @@
+#This is first yml for checking code execution on self hosted runner
+name: self_host
+
+on:
+    workflow_dispatch:
+
+jobs:
+    Self-hosted-checking:
+      runs-on: self-hosted
+      steps:
+       - name: Print the hostname of the machine
+         run: echo "The hostname of machine is $(hostname)"
+       - name: Print the working directory
+         run: echo "The print working directory is $(pwd)"
+       - name: Create a file and verify it exists on your machine after the run
+         run: |
+           touch file.txt
+           if [ -f "file.txt" ]; then
+           echo "file is exist"
+           else 
+           echo "File not exist"
+           fi
