@@ -1,0 +1,20 @@
+# This is variable callinf and printing
+name: env-variable
+
+on:
+    workflow_dispatch:
+
+env:
+    APP_NAME: myapp
+jobs:
+  printing_name:
+    runs-on: ubuntu-latest
+    env:
+       ENVIRONMENT: staging
+    steps:
+       - name: printing all env variable from workflow
+         run: echo "App name is $APP_NAME is on environment $ENVIRONMENT having version $VERSION"
+         env:
+           VERSION: 1.0.0
+                
+
