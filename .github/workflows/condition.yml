@@ -8,7 +8,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
           - name: Run only when branch is main
-            if: github.ref == 'refs/heads/main'
+            if: github.ref == 'refs/heads/master'
             run: echo "The steps runned on main branch"
        
           - name: Execute only if previous step failed
