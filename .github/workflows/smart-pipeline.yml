@@ -1,0 +1,28 @@
+#Jobs to run in parallel state and summary job
+name: smart-pipeline
+
+on: push
+
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Lint job
+            run: echo "Currently Running the lint job"
+    test:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Testing Job
+            run: echo "Currently Running the test job"
+          
+    summary:
+        runs-on: ubuntu-latest
+        needs: [lint,test]
+        steps:
+          - name: Printing the pushed branch name
+            run: echo "The branch on which code pushed is ${{ github.ref_name }}"
+
+          - name: printing the commit message 
+            run: echo "The commit message is ${{ github.event.head_commit.message }}"
+
+    
