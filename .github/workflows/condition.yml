@@ -10,8 +10,8 @@ jobs:
         continue-on-error: true
         steps:
           - name: Run only when branch is main
-            if: github.ref == 'refs/heads/master'
-            run: echo "The steps runned on main branch"
+            if: github.ref == 'refs/heads/main'
+            run: echo "The steps runned on mater branch"
        
           - name: Execute only if previous step failed
             if: failure()
