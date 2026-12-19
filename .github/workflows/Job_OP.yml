@@ -1,0 +1,23 @@
+# To check job output
+
+name: job_output
+
+on:
+    workflow_dispatch:
+
+jobs:
+    First_job:
+        runs-on: ubuntu-latest
+        outputs:
+          Todays_date: ${{ steps.get_date.outputs.date }}
+        steps:
+          - name: set todays date
+            id:  get_date
+            run:  echo "date=$(date)" >> "$GITHUB_OUTPUT"
+    Second_job:
+        runs-on: ubuntu-latest
+        needs: [First_job]
+        steps:
+          - name: Printing 1st job output
+            run: echo "The First job output is ${{ needs.First_job.outputs.Todays_date }}"  
+                
