@@ -1,0 +1,18 @@
+# Conditional Steps Yaml file
+name: conditional_flow
+
+on: push
+
+jobs:
+    codition_check:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Run only when branch is main
+            if: github.ref == 'refs/heads/main'
+            run: echo "The steps runned on main branch"
+       
+          - name: Execute only if previous step failed
+            if: failure()
+            run: echo "The previous step failed"
+            
+   
