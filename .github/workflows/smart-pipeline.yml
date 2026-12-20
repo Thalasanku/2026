@@ -1,7 +1,8 @@
 #Jobs to run in parallel state and summary job
 name: smart-pipeline
 
-on: push
+on: 
+  workflow_dispatch:
 
 jobs:
     lint:
