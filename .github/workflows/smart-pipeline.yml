@@ -1,4 +1,5 @@
-#Jobs to run in parallel state and summary job
+#Jobs to run in parallel state and summary job 
+# This job runs only on push but temporarily done dispatch thats why yellow line 28
 name: smart-pipeline
 
 on: 
