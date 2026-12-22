@@ -14,7 +14,7 @@ jobs:
                    echo "Creating new file" 
                    mkdir -p path/to/artifact
                    echo Hii > path/to/artifact/Practice-file.txt
-                   if [ -e path/to/artifact/Practice-file.txt]; then
+                   if [ -e path/to/artifact/Practice-file.txt ]; then
                    echo "File exist"
                    else
                    echo "File is not exist"
