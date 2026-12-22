@@ -1,0 +1,25 @@
+# This workflow is for to create, upload and download file
+
+name: Artifacts
+
+on:
+    workflow_dispatch:
+
+jobs:
+    Artifacts_1:
+        runs-on: ubuntu-latest
+        steps:
+            - name: creating a file
+              run: |
+                   echo "Creating new file" 
+                   mkdir -p path/to/artifact
+                   echo Hii > path/to/artifact/Practice-file.txt
+                   if [ -e path/to/artifact/Practice-file.txt]; then
+                   echo "File exist"
+                   else
+                   echo "File is not exist"
+                   fi 
+            - uses: actions/upload-artifact@v4
+              with:
+                name: my-artifact
+                path: path/to/artifact/Practice-file.txt
