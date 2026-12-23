@@ -11,8 +11,8 @@ jobs:
           - name: checkout code
             uses: actions/checkout@v7
             with:
-                repository: Github-actions/2026
-                path: 2026
+                repository: Thalasanku/Github-actions/2026
+               
           - name: Installing dependencies
             run: |
                  echo "Installing dependencies for running python script"
