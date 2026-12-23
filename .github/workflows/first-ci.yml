@@ -1,0 +1,26 @@
+# This is first Real Test in CI
+name: continuous-integration
+
+on:
+    workflow_dispatch:
+
+jobs:
+    Cnt-integration:
+        runs-on: ubuntu-latest
+        steps:
+          - name: checkout code
+            uses: actions/checkout@v7
+            with:
+                repository: Github-actions/2026
+                path: 2026
+          - name: Installing dependencies
+            run: |
+                 echo "Installing dependencies for running python script"
+                 pip install -r requirements.txt
+          - name: Runs the script
+            run: python app.py       
+          - name: Fails the pipeline if the script exits with a non-zero code
+            run: exit 1
+                  
+
+
