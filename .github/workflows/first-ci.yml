@@ -13,6 +13,14 @@ jobs:
             with:
                 repository: Thalasanku/2026
                 
+          - name: installing cache pip dependecies
+            uses: actions/cache@v4  
+            with:
+              path: ~/.cache/pip
+              key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+              restore-keys: |
+               ${{ runner.os }}-pip-
+          
           - name: Installing dependencies
             run: |
                  echo "Installing dependencies for running python script"
@@ -21,8 +29,7 @@ jobs:
             run: python app.py       
          # - name: Fails the pipeline if the script exits with a non-zero code
          #   run: exit 1
-          - name: installing cache dependecies
-            uses: actions/cache@v4
+
                   
 
 
