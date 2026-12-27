@@ -1,0 +1,52 @@
+services:
+        postgres_db:
+               image: postgres:17-alpine
+               environment:
+                       POSTGRES_USER: devboard 
+                       POSTGRES_PASSWORD: devboard         
+                       POSTGRES_DB: devboard
+               ports:
+               - "5432:5432"
+               volumes:
+                - pgdata:/var/lib/postgresql/data
+                - /home/sanket/docker_practice/devboard/init/postgres:/docker-entrypoint-initdb.d:ro
+               healthcheck:
+                       test: ["CMD-SHELL", "pg_isready -h localhost -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+                       interval: 10s
+                       timeout: 5s
+                       retries: 3
+                       start_period: 45s
+
+               networks:
+                 - devboard_net
+
+        devboard_be:
+                build:
+                    context: /home/sanket/docker_practice/devboard/backend
+                    dockerfile: Dockerfile
+                networks:
+                   - devboard_net
+                ports:
+                   - "8081:8080"
+                environment:
+                        POSTGRES_URL: "postgres://devboard:devboard@postgres_db:5432/devboard?sslmode=disable"
+                depends_on:
+                        postgres_db:
+                          condition: service_healthy
+
+        devboard_fe:
+                build:
+                  context: /home/sanket/docker_practice/devboard/frontend
+                  dockerfile: Dockerfile        
+                ports:
+                   - "8080:4173"
+                networks:
+                        - devboard_net
+                depends_on:
+                        - devboard_be
+
+
+volumes:
+   pgdata:     
+networks: 
+   devboard_net:

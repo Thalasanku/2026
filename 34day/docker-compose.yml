@@ -1,0 +1,77 @@
+services:
+     postgres_db:
+             image: postgres:15-alpine
+             environment:
+               POSTGRES_PASSWORD: p_secure
+               POSTGRES_USER: P_user
+               POSTGRES_DB: P_DB
+             volumes:
+               - postgres_data:/var/lib/postgresql/data
+             ports:
+               - "5432:5432"
+             healthcheck:
+                     test: ["CMD-SHELL", "pg_isready -h localhost -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+                     interval: 5s
+                     timeout: 5s
+                     retries: 5
+                     start_period: 30s
+             restart: on-failure
+             networks:
+                     - app_network
+             labels:
+                     project: "First_Project"
+                     environment: "Development"
+                     tier: "Database"
+
+     redis:
+            image: redis:alpine
+            ports:
+               - "6379:6379"
+            healthcheck:
+                    test: ["CMD", "redis-cli", "ping"]
+                    interval: 5s
+                    timeout: 5s
+                    retries: 2
+                    start_period: 10s
+            depends_on:
+                    postgres_db:
+                      condition: service_healthy
+            networks:
+                    - app_network
+            labels:
+                   project: "First_Project"
+                   environment: "Development"
+                   tier: "cache/backend"
+
+     python_flask:
+            build: 
+              context: /home/sanket/docker_practice/python_flask
+              dockerfile: Dockerfile
+            
+            ports:
+                    - "5000:5000"
+            environment: 
+              - DATABASE_URL=postgresql://P_user:p_secure@postgres_db:5432/P_DB
+              - REDIS_HOST=redis
+              - REDIS_PORT=6379
+            networks:
+                    - app_network
+            depends_on:
+                 postgres_db:
+                    condition: service_started 
+                 redis:
+                    condition: service_healthy
+            labels:
+                   project: "First_Project"
+                   environment: "Development"
+                   tier: "Frontend"
+
+#Defining the top-level explicit network (avoids using the automatic 'default' network)
+networks:
+   app_network:
+     driver: bridge
+
+# Defining the top-level named volume for database data persistence
+volumes:
+    postgres_data: 
+      driver: local
