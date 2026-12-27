@@ -11,5 +11,5 @@ jobs:
             - name: code checkout
               uses: actions/checkout@v4
               with:
-                repository: Thalasanku/2026/36day/devboard/
+                repository: Thalasanku/2026/
                 path: /2026/36day/devboard/
