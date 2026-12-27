@@ -1,0 +1,16 @@
+#Build the Docker Image in CI
+name: docker-publish
+
+on: 
+    push:
+
+jobs:
+    ci-1:
+        runs-on: ubuntu-latest
+        steps:
+            - name: code checkout
+              uses: actions/checkout@v4
+              with:
+                repository: Thalasanku/2026/36day/devboard/
+                path: /2026/36day/devboard/
+                
